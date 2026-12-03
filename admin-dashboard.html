@@ -1,1 +1,109 @@
 
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | PR Education Hub</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #172554;
+    }
+    .container {
+      max-width: 850px;
+      margin: 40px auto;
+      padding: 25px;
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 4px 18px #00000012;
+    }
+    h1 { color: #1d4ed8; }
+    #status { padding: 12px; background: #eff6ff; border-radius: 8px; }
+    button {
+      padding: 12px 22px;
+      border: 0;
+      border-radius: 8px;
+      background: #dc2626;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>PR Education Hub – Admin Dashboard</h1>
+    <p id="status">Admin की पहचान जाँची जा रही है...</p>
+    <div id="dashboard" hidden>
+      <h2>Welcome Admin!</h2>
+      <p>Admin Verification सफल हुई।</p>
+      <p>अगले चरण में Student, Membership और Website Activity रिपोर्ट जोड़ी जाएँगी।</p>
+      <button id="logoutBtn">Logout</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-app.js";
+
+    import {
+      getAuth,
+      onAuthStateChanged,
+      getIdTokenResult,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-auth.js";
+
+    // यहाँ student-login.html वाला पूरा firebaseConfig कॉपी करें।
+    const firebaseConfig = {
+      apiKey: "अपनी असली API Key यहाँ डालें",
+      authDomain: "pr-education-hub.firebaseapp.com",
+      projectId: "pr-education-hub",
+      storageBucket: "pr-education-hub.firebasestorage.app",
+      messagingSenderId: "अपना पूरा Messaging Sender ID डालें",
+      appId: "1:907993736868:web:b7c098a10914a61ceca831",
+      measurementId: "अपना पूरा Measurement ID डालें"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    const status = document.getElementById("status");
+    const dashboard = document.getElementById("dashboard");
+
+    onAuthStateChanged(auth, async (user) => {
+      dashboard.hidden = true;
+
+      if (!user) {
+        window.location.replace("student-login.html");
+        return;
+      }
+
+      try {
+        const tokenResult = await getIdTokenResult(user, true);
+
+        if (tokenResult.claims.admin !== true) {
+          status.textContent = "आपको Admin Dashboard खोलने की अनुमति नहीं है।";
+          await signOut(auth);
+          window.location.replace("student-login.html");
+          return;
+        }
+
+        status.textContent = "Admin Verification सफल!";
+        dashboard.hidden = false;
+
+      } catch (error) {
+        console.error(error);
+        status.textContent = "Verification असफल। कृपया दोबारा Login करें।";
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await signOut(auth);
+      window.location.replace("student-login.html");
+    });
+  </script>
+</body>
+</html>
+
