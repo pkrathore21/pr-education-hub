@@ -1090,7 +1090,12 @@ onAuthStateChanged(auth,async(user)=>{
  if(user){
 
   try{
+   const tokenResult = await getIdTokenResult(user, true);
 
+   if (tokenResult.claims.admin === true) {
+     window.location.replace("admin-dashboard.html");
+     return;
+   }
    await loadDashboard();
 
   }catch(error){
