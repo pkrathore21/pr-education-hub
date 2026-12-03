@@ -5,24 +5,76 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin Dashboard | PR Education Hub</title>
+
   <style>
+    * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      padding: 20px;
+      padding: 16px;
       font-family: Arial, sans-serif;
       background: #f1f5f9;
       color: #172554;
     }
+
     .container {
-      max-width: 850px;
-      margin: 40px auto;
-      padding: 25px;
+      max-width: 1100px;
+      margin: 20px auto;
+      padding: 22px;
       background: white;
       border-radius: 14px;
       box-shadow: 0 4px 18px #00000012;
     }
-    h1 { color: #1d4ed8; }
-    #status { padding: 12px; background: #eff6ff; border-radius: 8px; }
+
+    h1 { color: #1d4ed8; font-size: 25px; }
+    h2 { font-size: 20px; margin-top: 28px; }
+
+    #status {
+      padding: 12px;
+      background: #eff6ff;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .stat {
+      padding: 17px;
+      border-radius: 10px;
+      background: #eff6ff;
+      border: 1px solid #dbeafe;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 27px;
+      margin-top: 8px;
+      color: #1d4ed8;
+    }
+
+    .stat small { color: #475569; }
+
+    .section {
+      margin-top: 25px;
+      padding: 16px;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 15px;
+      margin: 10px 0;
+    }
+
     button {
       padding: 12px 22px;
       border: 0;
@@ -30,23 +82,146 @@
       background: #dc2626;
       color: white;
       cursor: pointer;
+      font-size: 14px;
+    }
+
+    .refresh {
+      background: #1d4ed8;
+      margin-right: 8px;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 750px;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 12px 10px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    th {
+      background: #eff6ff;
+      color: #1e40af;
+    }
+
+    .active { color: #15803d; font-weight: bold; }
+    .pending { color: #b45309; font-weight: bold; }
+    .expired { color: #dc2626; font-weight: bold; }
+    .other { color: #64748b; font-weight: bold; }
+
+    .class-item {
+      display: inline-block;
+      padding: 10px 14px;
+      margin: 5px;
+      background: #f1f5f9;
+      border-radius: 8px;
+    }
+
+    .muted { color: #64748b; }
+    .error { color: #dc2626; }
+
+    [hidden] { display: none !important; }
+
+    @media(max-width:600px) {
+      body { padding: 8px; }
+      .container { padding: 15px; margin: 8px auto; }
+      h1 { font-size: 21px; }
     }
   </style>
 </head>
+
 <body>
   <div class="container">
+
     <h1>PR Education Hub – Admin Dashboard</h1>
+
     <p id="status">Admin की पहचान जाँची जा रही है...</p>
+
     <div id="dashboard" hidden>
+
       <h2>Welcome Admin!</h2>
       <p>Admin Verification सफल हुई।</p>
-      <p>अगले चरण में Student, Membership और Website Activity रिपोर्ट जोड़ी जाएँगी।</p>
+
+      <button class="refresh" id="refreshBtn">Refresh Data</button>
       <button id="logoutBtn">Logout</button>
+
+      <div class="stats">
+        <div class="stat">
+          <small>Total Students</small>
+          <strong id="totalStudents">0</strong>
+        </div>
+
+        <div class="stat">
+          <small>Active Membership</small>
+          <strong id="activeCount">0</strong>
+        </div>
+
+        <div class="stat">
+          <small>Pending Membership</small>
+          <strong id="pendingCount">0</strong>
+        </div>
+
+        <div class="stat">
+          <small>Expired Membership</small>
+          <strong id="expiredCount">0</strong>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Class-wise Student Summary</h2>
+        <div id="classSummary">डेटा लोड हो रहा है...</div>
+      </div>
+
+      <div class="section">
+        <h2>Student Management</h2>
+
+        <input
+          type="search"
+          id="studentSearch"
+          placeholder="Student का नाम, ईमेल या कक्षा खोजें..."
+        >
+
+        <p id="studentCountText" class="muted"></p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Student Name</th>
+                <th>Email</th>
+                <th>Class</th>
+                <th>Course</th>
+                <th>Medium</th>
+                <th>Membership</th>
+              </tr>
+            </thead>
+            <tbody id="studentTable">
+              <tr>
+                <td colspan="6">डेटा लोड हो रहा है...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <p id="lastUpdated" class="muted"></p>
+
     </div>
   </div>
 
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-app.js";
+    import {
+      initializeApp
+    } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-app.js";
 
     import {
       getAuth,
@@ -55,25 +230,296 @@
       signOut
     } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-auth.js";
 
-    // यहाँ student-login.html वाला पूरा firebaseConfig कॉपी करें।
+    import {
+      getFirestore,
+      collection,
+      getDocs
+    } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-firestore.js";
+
+
+    // आपका Firebase Web Config
     const firebaseConfig = {
-      apiKey:"AIzaSyCM9nXyDrp6mLzTJALkpJyIq4ebm_lD1f8",
+      apiKey: "AIzaSyCM9nXyDrp6mLzTJALkpJyIq4ebm_lD1f8",
       authDomain: "pr-education-hub.firebaseapp.com",
       projectId: "pr-education-hub",
       storageBucket: "pr-education-hub.firebasestorage.app",
-      messagingSenderId:"907993736868",
- appId:"1:907993736868:web:b7c098a10914a61ceca831",
- measurementId:"G-V61NSSNFRQ"
-};
+      messagingSenderId: "907993736868",
+      appId: "1:907993736868:web:b7c098a10914a61ceca831",
+      measurementId: "G-V61NSSNFRQ"
+    };
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
+    const db = getFirestore(app);
 
-    const status = document.getElementById("status");
+    const statusBox = document.getElementById("status");
     const dashboard = document.getElementById("dashboard");
+    const studentTable = document.getElementById("studentTable");
 
+    let allRows = [];
+    let adminVerified = false;
+
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      })[char]);
+    }
+
+
+    function getExpiryDate(value) {
+      if (!value) return null;
+
+      if (typeof value.toDate === "function") {
+        return value.toDate();
+      }
+
+      if (value instanceof Date) {
+        return value;
+      }
+
+      const date = new Date(value);
+      return Number.isNaN(date.getTime()) ? null : date;
+    }
+
+
+    function getCourseStatus(course) {
+      const rawStatus = String(
+        course.membershipStatus || course.paymentStatus || ""
+      ).toLowerCase();
+
+      if (rawStatus === "expired") return "expired";
+
+      if (rawStatus === "active") {
+        const expiry = getExpiryDate(course.expiresAt);
+
+        if (expiry && expiry.getTime() <= Date.now()) {
+          return "expired";
+        }
+
+        return "active";
+      }
+
+      if (
+        rawStatus === "pending_payment" ||
+        rawStatus === "pending" ||
+        String(course.paymentStatus || "").toLowerCase() === "pending"
+      ) {
+        return "pending";
+      }
+
+      return rawStatus || "unknown";
+    }
+
+
+    function statusLabel(value) {
+      const labels = {
+        active: "Active",
+        pending: "Pending",
+        expired: "Expired",
+        pending_payment: "Pending Payment",
+        unknown: "Not Available"
+      };
+
+      return labels[value] || value;
+    }
+
+
+    function statusClass(value) {
+      if (value === "active") return "active";
+      if (value === "pending" || value === "pending_payment") return "pending";
+      if (value === "expired") return "expired";
+      return "other";
+    }
+
+
+    async function loadStudents() {
+      if (!adminVerified) return;
+
+      statusBox.textContent = "Firestore से Student डेटा लोड हो रहा है...";
+
+      studentTable.innerHTML =
+        '<tr><td colspan="6">कृपया प्रतीक्षा करें...</td></tr>';
+
+      try {
+        const studentsSnapshot = await getDocs(
+          collection(db, "students")
+        );
+
+        const rows = [];
+        const studentStatuses = [];
+        const classStudents = new Map();
+
+        for (const studentDoc of studentsSnapshot.docs) {
+          const student = studentDoc.data();
+          const uid = studentDoc.id;
+
+          const studentName = student.name || "नाम उपलब्ध नहीं";
+          const studentEmail = student.email || "—";
+          const studentClass = student.selectedClass || "—";
+          const studentMedium = student.selectedMedium || "—";
+
+          const coursesSnapshot = await getDocs(
+            collection(db, "students", uid, "courses")
+          );
+
+          const courses = coursesSnapshot.docs.map(courseDoc => ({
+            id: courseDoc.id,
+            ...courseDoc.data()
+          }));
+
+          let courseStatuses = [];
+
+          if (courses.length > 0) {
+            for (const course of courses) {
+              const courseStatus = getCourseStatus(course);
+              courseStatuses.push(courseStatus);
+
+              rows.push({
+                name: studentName,
+                email: studentEmail,
+                studentClass: course.selectedClass || studentClass,
+                course: course.courseName || course.id,
+                medium: course.selectedMedium || studentMedium,
+                membership: courseStatus
+              });
+            }
+          } else {
+            const fallbackStatus = getCourseStatus({
+              membershipStatus: student.membershipStatus
+            });
+
+            courseStatuses.push(fallbackStatus);
+
+            rows.push({
+              name: studentName,
+              email: studentEmail,
+              studentClass,
+              course: "कोर्स रिकॉर्ड उपलब्ध नहीं",
+              medium: studentMedium,
+              membership: fallbackStatus
+            });
+          }
+
+          let overallStatus = "unknown";
+
+          if (courseStatuses.includes("active")) {
+            overallStatus = "active";
+          } else if (courseStatuses.includes("pending")) {
+            overallStatus = "pending";
+          } else if (courseStatuses.includes("expired")) {
+            overallStatus = "expired";
+          }
+
+          studentStatuses.push(overallStatus);
+
+          if (!classStudents.has(studentClass)) {
+            classStudents.set(studentClass, new Set());
+          }
+
+          classStudents.get(studentClass).add(uid);
+        }
+
+        allRows = rows;
+
+        document.getElementById("totalStudents").textContent =
+          studentsSnapshot.size;
+
+        document.getElementById("activeCount").textContent =
+          studentStatuses.filter(s => s === "active").length;
+
+        document.getElementById("pendingCount").textContent =
+          studentStatuses.filter(s => s === "pending").length;
+
+        document.getElementById("expiredCount").textContent =
+          studentStatuses.filter(s => s === "expired").length;
+
+
+        // Class-wise summary
+        const summary = document.getElementById("classSummary");
+
+        if (classStudents.size === 0) {
+          summary.textContent = "अभी कोई Student रिकॉर्ड नहीं मिला।";
+        } else {
+          summary.innerHTML = [...classStudents.entries()]
+            .map(([className, students]) =>
+              `<span class="class-item">
+                ${escapeHTML(className)}:
+                <strong>${students.size}</strong> Students
+              </span>`
+            )
+            .join("");
+        }
+
+        renderStudents();
+
+        document.getElementById("lastUpdated").textContent =
+          "Last Updated: " + new Date().toLocaleString("hi-IN");
+
+        statusBox.textContent =
+          "डेटा सफलतापूर्वक Firestore से लोड हो गया।";
+
+      } catch (error) {
+        console.error("Firestore Dashboard Error:", error);
+
+        statusBox.textContent =
+          "डेटा लोड नहीं हुआ: " + error.message;
+
+        studentTable.innerHTML =
+          '<tr><td colspan="6" class="error">Firestore डेटा पढ़ने में समस्या हुई। Firebase Rules और Console Error जाँचें।</td></tr>';
+      }
+    }
+
+
+    function renderStudents() {
+      const search = document.getElementById("studentSearch")
+        .value.trim().toLowerCase();
+
+      const filtered = allRows.filter(student => {
+        const searchable = [
+          student.name,
+          student.email,
+          student.studentClass,
+          student.course,
+          student.medium,
+          student.membership
+        ].join(" ").toLowerCase();
+
+        return searchable.includes(search);
+      });
+
+      document.getElementById("studentCountText").textContent =
+        `दिखाए जा रहे रिकॉर्ड: ${filtered.length}`;
+
+      if (filtered.length === 0) {
+        studentTable.innerHTML =
+          '<tr><td colspan="6">कोई Student रिकॉर्ड नहीं मिला।</td></tr>';
+        return;
+      }
+
+      studentTable.innerHTML = filtered.map(student => `
+        <tr>
+          <td>${escapeHTML(student.name)}</td>
+          <td>${escapeHTML(student.email)}</td>
+          <td>${escapeHTML(student.studentClass)}</td>
+          <td>${escapeHTML(student.course)}</td>
+          <td>${escapeHTML(student.medium)}</td>
+          <td class="${statusClass(student.membership)}">
+            ${escapeHTML(statusLabel(student.membership))}
+          </td>
+        </tr>
+      `).join("");
+    }
+
+
+    // Admin verification
     onAuthStateChanged(auth, async (user) => {
       dashboard.hidden = true;
+      adminVerified = false;
 
       if (!user) {
         window.location.replace("student-login.html");
@@ -84,26 +530,49 @@
         const tokenResult = await getIdTokenResult(user, true);
 
         if (tokenResult.claims.admin !== true) {
-          status.textContent = "आपको Admin Dashboard खोलने की अनुमति नहीं है।";
+          statusBox.textContent =
+            "आपको Admin Dashboard खोलने की अनुमति नहीं है।";
+
           await signOut(auth);
           window.location.replace("student-login.html");
           return;
         }
 
-        status.textContent = "Admin Verification सफल!";
+        adminVerified = true;
+        statusBox.textContent = "Admin Verification सफल!";
         dashboard.hidden = false;
+
+        await loadStudents();
 
       } catch (error) {
         console.error(error);
-        status.textContent = "Verification असफल। कृपया दोबारा Login करें।";
+        statusBox.textContent =
+          "Verification या Firestore डेटा लोड करने में समस्या: " +
+          error.message;
       }
     });
 
-    document.getElementById("logoutBtn").addEventListener("click", async () => {
-      await signOut(auth);
-      window.location.replace("student-login.html");
-    });
+
+    document.getElementById("logoutBtn").addEventListener(
+      "click",
+      async () => {
+        await signOut(auth);
+        window.location.replace("student-login.html");
+      }
+    );
+
+
+    document.getElementById("refreshBtn").addEventListener(
+      "click",
+      loadStudents
+    );
+
+
+    document.getElementById("studentSearch").addEventListener(
+      "input",
+      renderStudents
+    );
+
   </script>
 </body>
 </html>
-
