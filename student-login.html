@@ -647,12 +647,19 @@ $("loginBtn").addEventListener("click",async()=>{
    auth,email,password
   );
 
-  currentUser=result.user;
+  
+  currentUser = result.user;
+
+  const tokenResult = await getIdTokenResult(currentUser, true);
+
+  if (tokenResult.claims.admin === true) {
+    window.location.replace("admin-dashboard.html");
+    return;
+  }
 
   await loadDashboard();
 
-  message("Login सफल!");
-
+  message("Student Login सफल!");
  }catch(error){
 
   console.error(error);
