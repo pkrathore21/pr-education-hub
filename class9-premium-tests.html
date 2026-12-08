@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>कक्षा 9 प्रीमियम टेस्ट | PR Education Hub</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:#f1f5f9;color:#172554}
+header{background:linear-gradient(120deg,#123b70,#1d4ed8);color:#fff;text-align:center;padding:22px 12px}
+header h1{margin:0;font-size:26px}.container{width:min(100% - 22px,950px);margin:18px auto}
+.card{background:#fff;padding:18px;border-radius:14px;box-shadow:0 4px 18px #00000010;margin:14px 0}
+label{display:block;font-weight:bold;margin:12px 0 6px}select,button{width:100%;padding:13px;border-radius:9px;font-size:16px}
+select{border:1px solid #cbd5e1;background:white}button{border:0;background:#123b70;color:white;font-weight:bold;margin-top:10px;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}.green{background:#15803d}.gold{background:#a16207}.muted{color:#64748b;font-size:14px;line-height:1.5}
+.hidden{display:none!important}.subject-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.subject{border:1px solid #dbeafe;border-radius:10px;padding:13px;background:#f8fafc}.subject h3{margin:0 0 7px}
+.chapter{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #e2e8f0}
+.chapter button{width:auto;min-width:130px;margin:0;padding:10px;font-size:14px}
+.question{padding:14px 0;border-bottom:1px solid #e2e8f0}.option{display:block;padding:9px;margin:7px 0;border:1px solid #cbd5e1;border-radius:8px;font-weight:normal}
+.option input{margin-right:8px}.notice{background:#fff7ed;color:#9a3412;padding:12px;border-radius:9px;line-height:1.5}
+.status{padding:12px;border-radius:9px;background:#eff6ff;margin:10px 0}.pill{display:inline-block;background:#dbeafe;color:#1e40af;padding:4px 9px;border-radius:30px;font-size:12px;font-weight:bold}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions button{margin:0}
+@media(max-width:520px){header h1{font-size:21px}.card{padding:14px}.chapter{align-items:flex-start;flex-direction:column}.chapter button{width:100%}.actions{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>PR Education Hub</h1><p>कक्षा 9 प्रीमियम टेस्ट</p><p>Learn Today • Lead Tomorrow</p></header>
+<main class="container">
+<section class="card">
+<h2>कक्षा 9 प्रीमियम अभ्यास</h2>
+<p>गणित • विज्ञान • सामाजिक विज्ञान • हिंदी • अंग्रेज़ी • संस्कृत</p>
+<p><b>MP Board: हिंदी और अंग्रेज़ी | CBSE: केवल अंग्रेज़ी</b></p>
+<div id="membershipStatus" class="status">लॉगिन और सदस्यता की जाँच की जा रही है...</div>
+<div class="muted">परीक्षण केवल सक्रिय Class 9 सदस्यता के लिए उपलब्ध है। सदस्यता की पुष्टि Firebase रिकॉर्ड से होती है।</div>
+</section>
+<section class="card">
+<h2>बोर्ड और माध्यम</h2>
+<label for="board">बोर्ड चुनें</label><select id="board"><option value="mp">MP Board</option><option value="cbse">CBSE</option></select>
+<label for="medium">माध्यम चुनें</label><select id="medium"><option value="Hindi">हिंदी माध्यम</option><option value="English">English Medium</option></select>
+<div class="notice">CBSE के लिए English Medium अपने-आप चुना जाएगा। प्रश्न बैंक बोर्ड और माध्यम के अनुसार अलग रखा गया है।</div>
+</section>
+<section class="card"><h2>विषय चुनें</h2><div id="subjects" class="subject-grid"></div></section>
+<section class="card hidden" id="chaptersCard">
+<h2 id="subjectTitle">अध्याय चुनें</h2><div class="actions"><button class="gold" id="backSubjects" type="button">← विषयों पर वापस जाएँ</button><button id="fullTest" type="button">उपलब्ध प्रश्नों का अभ्यास</button></div>
+<div id="chapterList"></div>
+</section>
+<section class="card hidden" id="testCard">
+<h2 id="testTitle">अध्याय टेस्ट</h2><div id="testInfo" class="muted"></div>
+<form id="quizForm"></form><div id="result"></div>
+<button class="gold" id="backChapters" type="button">← अध्याय सूची पर वापस जाएँ</button>
+</section>
+<a href="index.html">← PR Education Hub होम पेज</a>
+</main>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.2.0/firebase-app.js";
+import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.2.0/firebase-auth.js";
+import {getFirestore,doc,getDoc} from "https://www.gstatic.com/firebasejs/13.2.0/firebase-firestore.js";
+const firebaseConfig={
+ apiKey:"AIzaSyCM9nXyDrp6mLzTJALkpJyIq4ebm_lD1f8",
+ authDomain:"pr-education-hub.firebaseapp.com",
+ projectId:"pr-education-hub",
+ storageBucket:"pr-education-hub.firebasestorage.app",
+ messagingSenderId:"907993736868",
+ appId:"1:907993736868:web:b7c098a10914a61ceca831",
+ measurementId:"G-V61NSSNFRQ"
+};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const $=id=>document.getElementById(id),params=new URLSearchParams(location.search);
+let membershipActive=false,selectedSubject="",currentQuestions=[];
+const initialBoard=params.get("board"),initialMedium=params.get("medium");
+if(["mp","cbse"].includes(initialBoard))$("board").value=initialBoard;
+if(["Hindi","English"].includes(initialMedium))$("medium").value=initialMedium;
+function enforceMedium(){if($("board").value==="cbse")$("medium").value="English";$("medium").querySelector('option[value="Hindi"]').disabled=$("board").value==="cbse";}
+$("board").addEventListener("change",enforceMedium);enforceMedium();
+
+const chapters={
+"गणित":["संख्या पद्धति","बहुपद","निर्देशांक ज्यामिति","दो चरों वाले रैखिक समीकरण","यूक्लिड की ज्यामिति का परिचय","रेखाएँ और कोण","त्रिभुज","चतुर्भुज","समांतर चतुर्भुजों और त्रिभुजों के क्षेत्रफल","वृत्त","रचनाएँ","हीरोन का सूत्र","पृष्ठीय क्षेत्रफल और आयतन","सांख्यिकी","प्रायिकता"],
+"विज्ञान":["हमारे आस-पास के पदार्थ","क्या हमारे आस-पास के पदार्थ शुद्ध हैं?","परमाणु एवं अणु","परमाणु की संरचना","जीवन की मौलिक इकाई","ऊतक","जीवों में विविधता","गति","बल तथा गति के नियम","गुरुत्वाकर्षण","कार्य तथा ऊर्जा","ध्वनि","खाद्य संसाधनों में सुधार"],
+"सामाजिक विज्ञान":["फ्रांसीसी क्रांति","यूरोप में समाजवाद एवं रूसी क्रांति","नात्सीवाद और हिटलर का उदय","वन्य समाज और उपनिवेशवाद","आधुनिक विश्व में चरवाहे","भारत: आकार और स्थिति","भारत का भौतिक स्वरूप","अपवाह","जलवायु","प्राकृतिक वनस्पति तथा वन्य प्राणी","जनसंख्या","पालन-पोषण और संसाधन","लोकतंत्र क्या? लोकतंत्र क्यों?","संविधान निर्माण","चुनावी राजनीति","संस्थाओं का कामकाज","लोकतांत्रिक अधिकार","पालन-पोषण: अर्थव्यवस्था के विभिन्न रूप","लोग संसाधन के रूप में","निर्धनता: एक चुनौती","भारत में खाद्य सुरक्षा"],
+"हिंदी":["दो बैलों की कथा","ल्हासा की ओर","उपभोक्तावाद की संस्कृति","साँवले सपनों की याद","नाना साहब की पुत्री देवी मैना को भस्म कर दिया गया","प्रेमचंद के फटे जूते","मेरे बचपन के दिन","एक फूल की चाह","गीत-अगीत","अग्निपथ","नए इलाके में","खुशबू रचते हैं हाथ"],
+"English":["The Fun They Had","The Sound of Music","The Little Girl","A Truly Beautiful Mind","The Snake and the Mirror","My Childhood","Packing","Reach for the Top","The Bond of Love","Kathmandu","If I Were You","The Road Not Taken","Wind","Rain on the Roof","The Lake Isle of Innisfree"],
+"संस्कृत":["भारतीवसन्तगीतिः","स्वर्णकाकः","गोदोहनम्","कल्पतरुः","सूक्तिमौक्तिकम्","भ्रान्तो बालः","प्रत्यभिज्ञानम्","लौहतुला","सिकतासेतुः","जटायोः शौर्यम्","पर्यावरणम्","वाङ्मनःप्राणस्वरूपम्"]
+};
+// प्रश्न-डेटा: अभी जोड़े गए नमूना MCQ। शेष अध्यायों के प्रश्न क्रमशः सत्यापित करके जोड़े जाएँगे।
+const bank={
+"गणित|0":[
+["√2 किस प्रकार की संख्या है?",["परिमेय","अपरिमेय","पूर्णांक","प्राकृतिक"],1,"√2 को p/q के रूप में नहीं लिखा जा सकता, इसलिए यह अपरिमेय है।"],
+["0.333... किसके बराबर है?",["1/2","1/3","2/3","3/10"],1,"0.333... आवर्ती दशमलव है और 1/3 के बराबर है।"],
+["सबसे छोटी प्राकृतिक संख्या (सामान्य NCERT परंपरा) कौन-सी है?",["0","1","-1","2"],1,"प्राकृतिक संख्याएँ 1 से शुरू मानी जाती हैं।"],
+["कौन-सी संख्या परिमेय है?",["√3","π","7/9","√5"],2,"7/9 दो पूर्णांकों का अनुपात है, अतः परिमेय है।"],
+["दो परिमेय संख्याओं के बीच कितनी परिमेय संख्याएँ होती हैं?",["एक","दो","दस","अनंत"],3,"किसी भी दो भिन्न परिमेय संख्याओं के बीच अनंत परिमेय संख्याएँ होती हैं।"]],
+"गणित|1":[
+["बहुपद 3x²+2x+1 की घात क्या है?",["1","2","3","0"],1,"बहुपद में चर की उच्चतम घात 2 है।"],
+["x²−9 का गुणनखंड कौन-सा है?",["(x−9)(x+1)","(x−3)(x+3)","(x−1)(x+9)","(x−3)²"],1,"वर्गों के अंतर a²−b²=(a−b)(a+b) से।"],
+["यदि p(x)=x+5, तो p(2) का मान है?",["5","7","10","3"],1,"p(2)=2+5=7।"],
+["शून्य बहुपद की घात क्या होती है?",["0","1","परिभाषित नहीं","2"],2,"शून्य बहुपद की घात परिभाषित नहीं होती।"],
+["x²+5x+6 के शून्यक कौन-से हैं?",["2,3","−2,−3","1,6","−1,−6"],1,"x²+5x+6=(x+2)(x+3)।"]],
+"विज्ञान|0":[
+["पदार्थ की तीन सामान्य अवस्थाएँ कौन-सी हैं?",["ठोस, द्रव, गैस","धातु, अधातु, मिश्रधातु","जल, वायु, मिट्टी","ऊष्मा, प्रकाश, ध्वनि"],0,"पदार्थ की सामान्य अवस्थाएँ ठोस, द्रव और गैस हैं।"],
+["विसरण सबसे तेज किसमें होता है?",["ठोस","द्रव","गैस","सभी में समान"],2,"गैसों के कण तेजी से गति करते हैं और उनके बीच अधिक रिक्त स्थान होता है।"],
+["वाष्पीकरण से सामान्यतः क्या प्रभाव होता है?",["ताप बढ़ता है","ठंडक होती है","दाब शून्य होता है","रंग बदलता है"],1,"ऊर्जावान कण सतह से निकलते हैं, जिससे शेष द्रव ठंडा होता है।"],
+["किस अवस्था का निश्चित आकार और निश्चित आयतन होता है?",["ठोस","द्रव","गैस","वाष्प"],0,"ठोस का आकार और आयतन दोनों निश्चित होते हैं।"],
+["गलनांक पर क्या होता है?",["द्रव गैस बनता है","ठोस द्रव बनता है","गैस ठोस बनती है","द्रव ठोस बनता है"],1,"गलनांक वह ताप है जिस पर ठोस द्रव में बदलता है।"]],
+"विज्ञान|2":[
+["जल का रासायनिक सूत्र क्या है?",["H₂O","CO₂","O₂","NaCl"],0,"जल के एक अणु में दो हाइड्रोजन और एक ऑक्सीजन परमाणु होते हैं।"],
+["एक मोल में कणों की संख्या लगभग कितनी होती है?",["6.022×10²³","3×10⁸","9.8","1.6×10⁻¹⁹"],0,"एवोगैड्रो संख्या 6.022×10²³ प्रति मोल है।"],
+["ऑक्सीजन की संयोजकता सामान्यतः कितनी है?",["1","2","3","4"],1,"ऑक्सीजन सामान्यतः दो इलेक्ट्रॉन ग्रहण/साझा करके संयोजकता 2 दर्शाती है।"],
+["CO₂ का आणविक द्रव्यमान कितना है?",["12 u","16 u","28 u","44 u"],3,"12 + 2×16 = 44 u।"],
+["NaCl का सामान्य नाम क्या है?",["चीनी","खाने का नमक","बेकिंग सोडा","चूना"],1,"सोडियम क्लोराइड को खाने का नमक कहते हैं।"]],
+"सामाजिक विज्ञान|0":[
+["फ्रांसीसी क्रांति किस वर्ष शुरू हुई?",["1776","1789","1815","1917"],1,"1789 में फ्रांसीसी क्रांति की शुरुआत हुई।"],
+["बास्तील का किला किसका प्रतीक था?",["लोकतंत्र","राजकीय निरंकुशता","औद्योगिक विकास","धार्मिक सुधार"],1,"बास्तील राजशाही की दमनकारी सत्ता का प्रतीक माना जाता था।"],
+["फ्रांस में क्रांति के समय राजा कौन था?",["लुई XIV","लुई XV","लुई XVI","नेपोलियन"],2,"क्रांति के समय फ्रांस का राजा लुई सोलहवाँ था।"],
+["'स्वतंत्रता, समानता, बंधुत्व' किस क्रांति का प्रमुख आदर्श था?",["रूसी","फ्रांसीसी","अमेरिकी गृहयुद्ध","औद्योगिक"],1,"ये फ्रांसीसी क्रांति के प्रमुख आदर्श थे।"],
+["फ्रांस का समाज क्रांति से पहले कितने एस्टेट में बँटा था?",["दो","तीन","चार","पाँच"],1,"फ्रांसीसी समाज तीन एस्टेट में विभाजित था।"]],
+"सामाजिक विज्ञान|5":[
+["भारत किस गोलार्ध में स्थित है?",["उत्तरी और पूर्वी","दक्षिणी और पश्चिमी","उत्तरी और पश्चिमी","दक्षिणी और पूर्वी"],0,"भारत उत्तरी गोलार्ध तथा पूर्वी गोलार्ध में स्थित है।"],
+["भारत का मानक मध्याह्न कौन-सा है?",["68°7′ पू.","82°30′ पू.","97°25′ पू.","23°30′ उ."],1,"82°30′ पूर्व देशांतर भारत का मानक मध्याह्न है।"],
+["भारत का दक्षिणतम मुख्य भूमि बिंदु कौन-सा है?",["इंदिरा पॉइंट","कन्याकुमारी","कोच्चि","रामेश्वरम"],1,"मुख्य भूमि का दक्षिणतम बिंदु कन्याकुमारी है।"],
+["कर्क रेखा भारत के कितने राज्यों से गुजरती है?",["6","7","8","9"],2,"कर्क रेखा भारत के आठ राज्यों से गुजरती है।"],
+["भारत का क्षेत्रफल विश्व में किस स्थान पर है?",["पहला","तीसरा","सातवाँ","दसवाँ"],2,"क्षेत्रफल की दृष्टि से भारत विश्व में सातवें स्थान पर है।"]],
+"English|0":[
+["Who is the author of 'The Fun They Had'?",["Isaac Asimov","Ruskin Bond","R.K. Narayan","A.P.J. Abdul Kalam"],0,"The story 'The Fun They Had' was written by Isaac Asimov."],
+["What did Margie hate most?",["Her diary","The mechanical teacher","Books","Her school building"],1,"Margie disliked the mechanical teacher, especially its geography lessons."],
+["Where did Margie write about her school?",["Notebook","Diary","Newspaper","Letter"],1,"Margie wrote in her diary about the old kind of school."],
+["What did Tommy find?",["A printed book","A computer","A letter","A map"],0,"Tommy found a real printed book in the attic."],
+["What kind of teacher did Margie have?",["Human teacher","Mechanical teacher","No teacher","Robot friend"],1,"Margie was taught by a mechanical teacher at home."]],
+"हिंदी|0":[
+["'दो बैलों की कथा' के लेखक कौन हैं?",["जयशंकर प्रसाद","प्रेमचंद","महादेवी वर्मा","रामधारी सिंह दिनकर"],1,"'दो बैलों की कथा' प्रेमचंद की प्रसिद्ध कहानी है।"],
+["हीरा और मोती किसके प्रतीक हैं?",["आलस्य","मित्रता और स्वाभिमान","धन","क्रोध"],1,"हीरा और मोती मित्रता, निष्ठा और स्वाभिमान के प्रतीक हैं।"],
+["प्रेमचंद का वास्तविक नाम क्या था?",["धनपत राय","हरिवंश राय","सूर्यकांत त्रिपाठी","रामवृक्ष बेनीपुरी"],0,"प्रेमचंद का जन्म नाम धनपत राय श्रीवास्तव था।"],
+["कहानी में हीरा और मोती कौन थे?",["घोड़े","बैल","कुत्ते","ऊँट"],1,"हीरा और मोती दो बैल थे।"],
+["'दो बैलों की कथा' में प्रमुख भाव क्या है?",["मित्रता","ईर्ष्या","भय","विलासिता"],0,"कहानी में पशुओं की मित्रता और संवेदना प्रमुख हैं।"]],
+"संस्कृत|0":[
+["'भारतीवसन्तगीतिः' पाठ का मुख्य विषय क्या है?",["वसंत ऋतु का वर्णन","वर्षा ऋतु","युद्ध","समुद्र"],0,"इस पाठ में वसंत ऋतु और प्रकृति की सुंदरता का वर्णन है।"],
+["'वसन्तः' शब्द का अर्थ क्या है?",["ग्रीष्म","वर्षा","वसंत","शरद"],2,"वसन्तः का अर्थ वसंत ऋतु है।"],
+["'पठति' किस पुरुष और वचन का रूप है?",["प्रथम पुरुष एकवचन","मध्यम पुरुष एकवचन","उत्तम पुरुष एकवचन","प्रथम पुरुष बहुवचन"],0,"पठति का अर्थ 'वह पढ़ता है' है; यह प्रथम पुरुष एकवचन है।"],
+["'फलम्' शब्द का लिंग क्या है?",["पुल्लिंग","स्त्रीलिंग","नपुंसकलिंग","इनमें से कोई नहीं"],2,"फलम् नपुंसकलिंग शब्द है।"],
+["'गच्छति' धातु का अर्थ क्या है?",["खाता है","जाता है","लिखता है","सोता है"],1,"गच्छति का अर्थ 'जाता है' होता है।"]]
+};
+
+// गणित के शेष अध्यायों के लिए जोड़े गए अभ्यास MCQ (हिंदी प्रश्न बैंक)
+Object.assign(bank,{
+"गणित|2":[
+["बिंदु (−3, 4) किस चतुर्थांश में स्थित है?",["प्रथम","द्वितीय","तृतीय","चतुर्थ"],1,"x ऋणात्मक और y धनात्मक है, इसलिए बिंदु द्वितीय चतुर्थांश में है।"],
+["निर्देशांक (0, 5) किस अक्ष पर है?",["x-अक्ष","y-अक्ष","मूलबिंदु","किसी अक्ष पर नहीं"],1,"x=0 होने पर बिंदु y-अक्ष पर होता है।"],
+["मूलबिंदु के निर्देशांक क्या हैं?",["(1,1)","(0,0)","(0,1)","(1,0)"],1,"निर्देशांक तल में दोनों अक्षों का प्रतिच्छेद मूलबिंदु (0,0) है।"],
+["बिंदु (−2, −6) किस चतुर्थांश में है?",["प्रथम","द्वितीय","तृतीय","चतुर्थ"],2,"दोनों निर्देशांक ऋणात्मक हैं, इसलिए बिंदु तृतीय चतुर्थांश में है।"],
+["किसी बिंदु का x-निर्देशांक क्या कहलाता है?",["कोटि","भुज","मूल्य","ढाल"],1,"x-निर्देशांक को भुज (Abscissa) कहते हैं।"]],
+"गणित|3":[
+["दो चरों वाले रैखिक समीकरण का सामान्य रूप क्या है?",["ax²+by=c","ax+by+c=0","ax+by²=0","a/x+b/y=0"],1,"दो चरों वाले रैखिक समीकरण का सामान्य रूप ax+by+c=0 है।"],
+["2x+y=5 में x=2 हो, तो y कितना होगा?",["1","2","3","5"],0,"2(2)+y=5 से y=1।"],
+["x+y=4 का एक हल कौन-सा है?",["(1,1)","(2,2)","(3,2)","(4,1)"],1,"2+2=4, इसलिए (2,2) एक हल है।"],
+["एक रैखिक समीकरण के कितने हल हो सकते हैं?",["केवल एक","केवल दो","अनंत","कोई नहीं"],2,"दो चरों वाले एक रैखिक समीकरण के अनंत क्रमित युग्म हल होते हैं।"],
+["x=0 और y=3 किस बिंदु को दर्शाते हैं?",["(3,0)","(0,3)","(0,0)","(3,3)"],1,"x का मान 0 और y का मान 3 है।"]],
+"गणित|4":[
+["यूक्लिड की ज्यामिति किस पर आधारित है?",["अभिगृहीत और अभिधारणाएँ","केवल मापन","बीजगणित","त्रिकोणमिति"],0,"यूक्लिड ने ज्यामिति को परिभाषाओं, अभिगृहीतों और अभिधारणाओं के आधार पर व्यवस्थित किया।"],
+["जो वस्तु एक ही वस्तु के बराबर हों, वे आपस में कैसी होती हैं?",["असमान","बराबर","लंबवत","समानांतर"],1,"यूक्लिड का सामान्य अभिगृहीत है कि एक ही वस्तु के बराबर वस्तुएँ परस्पर बराबर होती हैं।"],
+["एक बिंदु के कितने आयाम होते हैं?",["शून्य","एक","दो","तीन"],0,"बिंदु केवल स्थिति बताता है, उसका कोई लंबाई, चौड़ाई या ऊँचाई नहीं होती।"],
+["रेखा की लंबाई कैसी होती है?",["सीमित","अनंत","शून्य","हमेशा 1 इकाई"],1,"रेखा दोनों दिशाओं में अनंत तक बढ़ती है।"],
+["दो भिन्न बिंदुओं से कितनी सीधी रेखाएँ गुजरती हैं?",["एक","दो","तीन","अनंत"],0,"दो भिन्न बिंदुओं से केवल एक अद्वितीय सीधी रेखा खींची जा सकती है।"]],
+"गणित|5":[
+["पूरक कोणों का योग कितना होता है?",["45°","90°","180°","360°"],1,"पूरक कोणों का योग 90° होता है।"],
+["एक रैखिक युग्म के कोणों का योग कितना है?",["90°","120°","180°","360°"],2,"रैखिक युग्म के दोनों कोणों का योग 180° होता है।"],
+["शीर्षाभिमुख कोण कैसे होते हैं?",["बराबर","पूरक","हमेशा न्यून","असमान"],0,"दो प्रतिच्छेदी रेखाओं से बने शीर्षाभिमुख कोण बराबर होते हैं।"],
+["यदि एक कोण 65° है, तो उसका पूरक कोण कितना होगा?",["25°","65°","115°","125°"],0,"90°−65°=25°।"],
+["समानांतर रेखाओं को तिर्यक रेखा काटे तो संगत कोण कैसे होते हैं?",["बराबर","पूरक","शून्य","हमेशा 90°"],0,"समानांतर रेखाओं के संगत कोण बराबर होते हैं।"]],
+"गणित|6":[
+["त्रिभुज के तीनों कोणों का योग कितना होता है?",["90°","180°","270°","360°"],1,"किसी भी त्रिभुज के आंतरिक कोणों का योग 180° होता है।"],
+["समद्विबाहु त्रिभुज में कितनी भुजाएँ बराबर होती हैं?",["एक जोड़ी","तीन","कोई नहीं","दो से अधिक जोड़ी"],0,"समद्विबाहु त्रिभुज में दो भुजाएँ बराबर होती हैं।"],
+["SSS सर्वांगसमता नियम में क्या बराबर होता है?",["तीनों संगत भुजाएँ","दो कोण","एक भुजा","क्षेत्रफल मात्र"],0,"SSS में दोनों त्रिभुजों की तीनों संगत भुजाएँ बराबर होती हैं।"],
+["समबाहु त्रिभुज का प्रत्येक कोण कितना होता है?",["45°","60°","90°","120°"],1,"तीनों कोण बराबर हैं और योग 180°, अतः प्रत्येक 60° है।"],
+["त्रिभुज की किसी दो भुजाओं का योग तीसरी भुजा से कैसा होता है?",["कम","बराबर","अधिक","शून्य"],2,"त्रिभुज असमता के अनुसार किसी भी दो भुजाओं का योग तीसरी से अधिक होता है।"]],
+"गणित|7":[
+["चतुर्भुज के आंतरिक कोणों का योग कितना होता है?",["180°","270°","360°","540°"],2,"किसी चतुर्भुज के आंतरिक कोणों का योग 360° होता है।"],
+["समांतर चतुर्भुज की विपरीत भुजाएँ कैसी होती हैं?",["केवल समानांतर","केवल बराबर","समानांतर और बराबर","लंबवत"],2,"समांतर चतुर्भुज की विपरीत भुजाएँ समानांतर तथा बराबर होती हैं।"],
+["आयत के प्रत्येक कोण का माप कितना होता है?",["60°","90°","120°","180°"],1,"आयत के चारों कोण समकोण होते हैं।"],
+["वर्ग की सभी भुजाएँ कैसी होती हैं?",["असमान","बराबर","केवल विपरीत बराबर","समानांतर"],1,"वर्ग की चारों भुजाएँ बराबर होती हैं।"],
+["समांतर चतुर्भुज के विकर्ण एक-दूसरे को क्या करते हैं?",["समद्विभाजित","लंबवत ही काटते हैं","बराबर ही होते हैं","नहीं काटते"],0,"समांतर चतुर्भुज के विकर्ण एक-दूसरे को समद्विभाजित करते हैं।"]],
+"गणित|8":[
+["समान आधार और समान समांतर रेखाओं के बीच बने समांतर चतुर्भुजों के क्षेत्रफल कैसे होते हैं?",["बराबर","दोगुने","आधे","असंबंधित"],0,"ऐसे समांतर चतुर्भुजों के क्षेत्रफल बराबर होते हैं।"],
+["त्रिभुज का क्षेत्रफल किस सूत्र से मिलता है?",["आधार×ऊँचाई","½×आधार×ऊँचाई","2×आधार×ऊँचाई","आधार+ऊँचाई"],1,"त्रिभुज का क्षेत्रफल आधा गुणा आधार गुणा संगत ऊँचाई है।"],
+["समान आधार और समान समांतर रेखाओं के बीच बने त्रिभुजों के क्षेत्रफल कैसे होते हैं?",["बराबर","अलग-अलग","दोगुने","शून्य"],0,"ऐसे त्रिभुजों के क्षेत्रफल बराबर होते हैं।"],
+["यदि त्रिभुज का आधार 10 cm और ऊँचाई 6 cm है, तो क्षेत्रफल कितना है?",["16 cm²","30 cm²","60 cm²","120 cm²"],1,"क्षेत्रफल=½×10×6=30 cm²।"],
+["समांतर चतुर्भुज का क्षेत्रफल क्या है?",["आधार×ऊँचाई","½×आधार×ऊँचाई","भुजा²","2(लंबाई+चौड़ाई)"],0,"समांतर चतुर्भुज का क्षेत्रफल आधार और संगत ऊँचाई का गुणनफल है।"]],
+"गणित|9":[
+["वृत्त की सबसे बड़ी जीवा कौन-सी है?",["त्रिज्या","व्यास","चाप","स्पर्शरेखा"],1,"व्यास केंद्र से गुजरने वाली जीवा है और सबसे बड़ी जीवा होती है।"],
+["वृत्त की परिधि का सूत्र क्या है?",["πr²","2πr","πd²","r²"],1,"वृत्त की परिधि 2πr अथवा πd होती है।"],
+["एक ही वृत्त की बराबर जीवाएँ केंद्र पर कैसे कोण बनाती हैं?",["बराबर","पूरक","अलग-अलग","90°"],0,"वृत्त की बराबर जीवाएँ केंद्र पर बराबर कोण अंतरित करती हैं।"],
+["केंद्र से जीवा पर डाला गया लंब जीवा को क्या करता है?",["दोगुना","समद्विभाजित","समानांतर","स्पर्श"],1,"केंद्र से जीवा पर डाला गया लंब जीवा को समद्विभाजित करता है।"],
+["अर्धवृत्त में बना कोण कितना होता है?",["45°","60°","90°","180°"],2,"अर्धवृत्त में बना कोण समकोण होता है।"]],
+"गणित|10":[
+["ज्यामितीय रचना में परकार का उपयोग किसलिए होता है?",["लंबाई स्थानांतरित/चाप बनाने","केवल कोण मापने","क्षेत्रफल मापने","भार मापने"],0,"परकार से चाप बनाए जाते हैं और लंबाई स्थानांतरित की जाती है।"],
+["कोण समद्विभाजक कोण को कितने बराबर भागों में बाँटता है?",["दो","तीन","चार","पाँच"],0,"कोण समद्विभाजक कोण को दो बराबर कोणों में बाँटता है।"],
+["रेखाखंड का लंब समद्विभाजक उस पर कैसा होता है?",["समांतर","लंबवत और मध्यबिंदु से गुजरता","सहवर्ती","वक्र"],1,"लंब समद्विभाजक रेखाखंड को 90° पर उसके मध्यबिंदु पर काटता है।"],
+["60° कोण की रचना में सामान्यतः किस आकृति का उपयोग किया जाता है?",["समबाहु त्रिभुज","वर्ग","आयत","वृत्त मात्र"],0,"समबाहु त्रिभुज के प्रत्येक कोण 60° होते हैं।"],
+["त्रिभुज की रचना के लिए SSS में क्या दिया होता है?",["तीनों भुजाएँ","तीन कोण","दो कोण और एक भुजा","केवल क्षेत्रफल"],0,"SSS रचना में तीनों भुजाओं की लंबाइयाँ दी होती हैं।"]],
+"गणित|11":[
+["हीरोन का सूत्र किसे ज्ञात करने के लिए है?",["त्रिभुज का क्षेत्रफल","वृत्त की परिधि","घन का आयतन","कोण"],0,"हीरोन का सूत्र तीनों भुजाएँ ज्ञात होने पर त्रिभुज का क्षेत्रफल देता है।"],
+["अर्धपरिमाप s का सूत्र क्या है?",["a+b+c","(a+b+c)/2","abc","a×b×c"],1,"त्रिभुज का अर्धपरिमाप s=(a+b+c)/2 है।"],
+["3, 4, 5 भुजाओं वाले त्रिभुज का अर्धपरिमाप कितना है?",["5","6","7","12"],1,"s=(3+4+5)/2=6।"],
+["3,4,5 भुजाओं वाले त्रिभुज का क्षेत्रफल कितना है?",["5","6","10","12"],1,"हीरोन सूत्र से क्षेत्रफल √[6×3×2×1]=6 वर्ग इकाई।"],
+["हीरोन सूत्र में s किसका प्रतीक है?",["क्षेत्रफल","अर्धपरिमाप","ऊँचाई","आधार"],1,"s त्रिभुज के अर्धपरिमाप को दर्शाता है।"]],
+"गणित|12":[
+["घन का आयतन क्या है?",["a²","a³","6a²","4a"],1,"भुजा a वाले घन का आयतन a³ होता है।"],
+["बेलन का वक्र पृष्ठीय क्षेत्रफल क्या है?",["πr²h","2πrh","2πr²","πrl"],1,"बेलन का वक्र पृष्ठीय क्षेत्रफल 2πrh है।"],
+["गोले का आयतन क्या है?",["4πr²","(4/3)πr³","πr²h","2πr"],1,"गोले का आयतन (4/3)πr³ होता है।"],
+["घनाभ का आयतन क्या है?",["l+b+h","2(lb+bh+hl)","l×b×h","l×b"],2,"घनाभ का आयतन लंबाई×चौड़ाई×ऊँचाई है।"],
+["शंकु का आयतन क्या है?",["πr²h","(1/3)πr²h","2πrh","πrl"],1,"शंकु का आयतन बेलन के समान आधार और ऊँचाई वाले आयतन का एक-तिहाई है।"]],
+"गणित|13":[
+["आँकड़ों का माध्य कैसे निकालते हैं?",["योग/प्रेक्षणों की संख्या","सबसे बड़ा−सबसे छोटा","सबसे अधिक बार आने वाला","मध्य पद"],0,"माध्य सभी प्रेक्षणों के योग को कुल प्रेक्षणों की संख्या से भाग देकर मिलता है।"],
+["व्यवस्थित आँकड़ों का बीच का मान क्या कहलाता है?",["माध्य","माध्यिका","बहुलक","परास"],1,"क्रमबद्ध आँकड़ों का मध्य मान माध्यिका कहलाता है।"],
+["जो मान सबसे अधिक बार आता है, वह क्या कहलाता है?",["माध्य","माध्यिका","बहुलक","परास"],2,"सबसे अधिक आवृत्ति वाला मान बहुलक कहलाता है।"],
+["2, 4, 6 का माध्य कितना है?",["3","4","5","6"],1,"(2+4+6)/3=4।"],
+["3, 5, 7, 9, 11 की माध्यिका क्या है?",["5","7","9","11"],1,"पाँच क्रमबद्ध मानों में बीच का तीसरा मान 7 है।"]],
+"गणित|14":[
+["किसी निश्चित घटना की प्रायिकता कितनी होती है?",["0","1","1/2","2"],1,"निश्चित घटना की प्रायिकता 1 होती है।"],
+["असंभव घटना की प्रायिकता कितनी होती है?",["0","1","1/4","2"],0,"असंभव घटना की प्रायिकता 0 होती है।"],
+["एक सिक्का उछालने पर चित आने की प्रायिकता क्या है?",["0","1/4","1/2","1"],2,"चित और पट दो समान संभावित परिणाम हैं, इसलिए प्रायिकता 1/2 है।"],
+["एक पासे पर सम संख्या आने की प्रायिकता क्या है?",["1/6","1/3","1/2","2/3"],2,"सम संख्याएँ 2,4,6 हैं; अनुकूल परिणाम 3/6=1/2।"],
+["प्रायिकता का मान किस सीमा में होता है?",["0 से 1","−1 से 1","1 से 10","0 से 100"],0,"किसी घटना की प्रायिकता 0 और 1 के बीच या इनके बराबर होती है।"]]
+});
+
+function keyFor(subject,index){return subject+"|"+index}
+function questionsFor(subject,index){return bank[keyFor(subject,index)]||[]}
+function renderSubjects(){
+ $("subjects").innerHTML="";
+ Object.keys(chapters).forEach(name=>{
+  const count=chapters[name].reduce((n,_,i)=>n+questionsFor(name,i).length,0);
+  const div=document.createElement("div");div.className="subject";
+  const h=document.createElement("h3");h.textContent=name;div.append(h);
+  const p=document.createElement("p");p.className="muted";p.textContent=chapters[name].length+" अध्याय • "+count+" MCQ अभी उपलब्ध";div.append(p);
+  const b=document.createElement("button");b.className="green";b.textContent="अध्याय खोलें";b.onclick=()=>openSubject(name);div.append(b);
+  $("subjects").append(div);
+ });
+}
+function openSubject(name){
+ if(!membershipActive){alert("इस कोर्स की सक्रिय सदस्यता आवश्यक है।");return;}
+ selectedSubject=name;$("subjectTitle").textContent=name+" – अध्यायवार टेस्ट";
+ $("chaptersCard").classList.remove("hidden");$("testCard").classList.add("hidden");
+ $("chapterList").innerHTML="";
+ chapters[name].forEach((chapter,i)=>{
+  const qs=questionsFor(name,i),row=document.createElement("div");row.className="chapter";
+  const span=document.createElement("span");span.textContent=(i+1)+". "+chapter+"  ("+qs.length+" MCQ)";row.append(span);
+  const btn=document.createElement("button");btn.textContent=qs.length?"टेस्ट शुरू करें":"प्रश्न जल्द जोड़े जाएँगे";btn.disabled=!qs.length;btn.onclick=()=>startTest(name,i,chapter);row.append(btn);
+  $("chapterList").append(row);
+ });
+}
+function startTest(subject,index,chapter){
+ const qs=questionsFor(subject,index);if(!qs.length)return;
+ currentQuestions=qs;$("testCard").classList.remove("hidden");$("testTitle").textContent=chapter;
+ $("testInfo").textContent=qs.length+" बहुविकल्पीय प्रश्न • प्रत्येक प्रश्न के बाद उत्तर की व्याख्या";
+ const form=$("quizForm");form.innerHTML="";$("result").innerHTML="";
+ qs.forEach((q,i)=>{
+  const box=document.createElement("div");box.className="question";
+  const title=document.createElement("b");title.textContent=(i+1)+". "+q[0];box.append(title);
+  q[1].forEach((opt,j)=>{
+   const label=document.createElement("label");label.className="option";
+   const input=document.createElement("input");input.type="radio";input.name="q"+i;input.value=j;label.append(input,document.createTextNode(String.fromCharCode(65+j)+". "+opt));box.append(label);
+  });form.append(box);
+ });
+ const submit=document.createElement("button");submit.type="button";submit.textContent="टेस्ट जमा करें";
+ submit.onclick=()=>{
+  let score=0,review=document.createElement("div");
+  qs.forEach((q,i)=>{
+   const chosen=form.querySelector('input[name="q'+i+'"]:checked'),correct=chosen&&Number(chosen.value)===q[2];if(correct)score++;
+   const p=document.createElement("p"),strong=document.createElement("b");
+   strong.textContent=(i+1)+". "+(correct?"सही उत्तर":"सही उत्तर: "+q[1][q[2]]);
+   p.append(strong,document.createElement("br"),document.createTextNode(q[3]));review.append(p);
+  });
+  $("result").innerHTML="<h3>आपका परिणाम: "+score+"/"+qs.length+"</h3>";$("result").append(review);submit.disabled=true;
+ };form.append(submit);
+}
+$("backSubjects").onclick=()=>{$("chaptersCard").classList.add("hidden");$("testCard").classList.add("hidden");};
+$("backChapters").onclick=()=>{$("testCard").classList.add("hidden");$("chaptersCard").scrollIntoView({behavior:"smooth"});};
+$("fullTest").onclick=()=>{
+ const all=[];chapters[selectedSubject].forEach((_,i)=>questionsFor(selectedSubject,i).forEach(q=>all.push(q)));
+ if(!all.length){alert("इस विषय के लिए अभी प्रश्न उपलब्ध नहीं हैं।");return;}
+ currentQuestions=all;$("testCard").classList.remove("hidden");$("testTitle").textContent=selectedSubject+" – उपलब्ध MCQ अभ्यास";
+ $("testInfo").textContent="इस विषय के सभी उपलब्ध "+all.length+" प्रश्न";
+ const form=$("quizForm");form.innerHTML="";$("result").innerHTML="";
+ all.forEach((q,i)=>{const box=document.createElement("div");box.className="question";const t=document.createElement("b");t.textContent=(i+1)+". "+q[0];box.append(t);q[1].forEach((o,j)=>{const l=document.createElement("label");l.className="option";const inp=document.createElement("input");inp.type="radio";inp.name="q"+i;inp.value=j;l.append(inp,document.createTextNode(String.fromCharCode(65+j)+". "+o));box.append(l);});form.append(box);});
+ const b=document.createElement("button");b.type="button";b.textContent="टेस्ट जमा करें";b.onclick=()=>{let s=0;const review=document.createElement("div");all.forEach((q,i)=>{const c=form.querySelector('input[name="q'+i+'"]:checked'),ok=c&&+c.value===q[2];if(ok)s++;const p=document.createElement("p");p.textContent=(i+1)+". "+(ok?"सही":"सही उत्तर: "+q[1][q[2]])+" — "+q[3];review.append(p);});$("result").innerHTML="<h3>परिणाम: "+s+"/"+all.length+"</h3>";$("result").append(review);b.disabled=true;};form.append(b);
+};
+async function verifyMembership(user){
+ if(!user){$("membershipStatus").textContent="कृपया Student Login करें।";return;}
+ const board=$("board").value,medium=$("medium").value;
+ const suffix=(board==="cbse"?"cbse":"mp")+"_"+(medium==="Hindi"?"hindi":"english");
+ const courseIds=["class9_"+suffix,"class9_"+(board==="cbse"?"cbse":"mp")+"_"+(medium==="Hindi"?"hindi":"english"),"class9-"+(medium==="Hindi"?"hindi":"english")];
+ try{
+  let snap=null,used="";
+  for(const id of [...new Set(courseIds)]){const s=await getDoc(doc(db,"students",user.uid,"courses",id));if(s.exists()){snap=s;used=id;break;}}
+  if(!snap){membershipActive=false;$("membershipStatus").textContent="Class 9 सदस्यता रिकॉर्ड नहीं मिला। Admin से course ID की पुष्टि करें।";return;}
+  const c=snap.data(),expiry=c.expiresAt?(typeof c.expiresAt.toDate==="function"?c.expiresAt.toDate():new Date(c.expiresAt)):null;
+  membershipActive=c.membershipStatus==="active"&&(!expiry||(!Number.isNaN(expiry.getTime())&&expiry.getTime()>Date.now()));
+  $("membershipStatus").textContent=membershipActive?"सदस्यता सक्रिय ✓ — "+(c.courseName||used):"सदस्यता सक्रिय नहीं है या समाप्त हो चुकी है।";
+  if(membershipActive)renderSubjects();
+ }catch(e){console.error(e);$("membershipStatus").textContent="सदस्यता जाँचने में समस्या आई: "+e.message;}
+}
+onAuthStateChanged(auth,verifyMembership);
+</script>
+</body></html>
