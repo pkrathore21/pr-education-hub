@@ -348,6 +348,7 @@ function openSubject(name){
  backToSubjects.textContent=showHindi()?"← सभी विषयों में वापस":"← Back to Subjects";
  backToSubjects.onclick=()=>{ $("chaptersCard").classList.add("hidden");$("testCard").classList.add("hidden");$("subjectsCard").classList.remove("hidden");window.scrollTo({top:$("subjectsCard").offsetTop-12,behavior:"smooth"}); };
  chapterNav.append(backToSubjects);list.append(chapterNav);
+ const examBankKey=$("board").value+"-"+$ ("medium").value;
  const examPool=getCurrentQuestionPool(name);
  const examSize=Math.min(30,Math.floor(examPool.length/4));
  const examBox=document.createElement("div");examBox.className="notice";
@@ -385,10 +386,12 @@ function pickExamQuestions(pool,testIndex){
  return pool.slice(start,start+count);
 }
 function startSubjectExam(subject,testIndex,label,pool){
+ if(!membershipActive){alert("इस Arts course की active membership आवश्यक है।");return;}
  const questions=pickExamQuestions(pool,testIndex);
  renderQuiz(questions,subjectLabel(subject)+(showHindi()?" – ":" – ")+label);
 }
 function startTest(subject,index,chapter){
+ if(!membershipActive){alert("इस Arts course की active membership आवश्यक है।");return;}
  const key=$("board").value+"-"+$ ("medium").value;
  const questions=questionBank[key]?.[subject+"|"+index]||[];
  renderQuiz(questions,chapterLabel(subject,index));
