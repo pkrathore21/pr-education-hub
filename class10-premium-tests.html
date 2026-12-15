@@ -160,13 +160,14 @@ button,.btn{width:100%;text-align:center}
 <div class="card" id="selectionArea">
 <h2>अपना Board, Medium और Subject चुनें</h2>
 
-<label>Board चुनें</label>
+<label id="boardLabel">Board चुनें</label>
 <select id="board">
 <option value="mp">MP Board</option>
 <option value="cbse">CBSE</option>
 </select>
+<div id="lockedBoardInfo" class="notice" style="display:none"></div>
 
-<label>Medium चुनें</label>
+<label id="mediumLabel">Medium चुनें</label>
 <select id="medium">
 <option value="hi">Hindi Medium</option>
 <option value="en">English Medium</option>
@@ -4019,12 +4020,16 @@ const questionBank = {
 };
 /* Chapter list दिखाना */
 function updateMediumOptions(){
+ const previousMedium = mediumSelect.value;
  if(boardSelect.value === "cbse"){
   mediumSelect.innerHTML = '<option value="en">English Medium</option>';
   mediumSelect.value = "en";
  }else{
   mediumSelect.innerHTML =
    '<option value="hi">Hindi Medium</option><option value="en">English Medium</option>';
+  if(previousMedium === "hi" || previousMedium === "en"){
+   mediumSelect.value = previousMedium;
+  }
  }
  updateChapters();
 }
@@ -4102,15 +4107,34 @@ const params = new URLSearchParams(window.location.search);
 const membershipBoard = params.get("board");
 const membershipMedium = params.get("medium");
 
+const normalizedMembershipMedium =
+ (membershipMedium || "").toLowerCase();
+
 if (membershipBoard === "mp" || membershipBoard === "cbse") {
  boardSelect.value = membershipBoard;
  updateMediumOptions();
 
- if (membershipMedium === "Hindi") {
+ if (membershipBoard === "cbse") {
+  mediumSelect.value = "en";
+ } else if (["hindi", "hi"].includes(normalizedMembershipMedium)) {
   mediumSelect.value = "hi";
- } else if (membershipMedium === "English") {
+ } else if (["english", "en"].includes(normalizedMembershipMedium)) {
   mediumSelect.value = "en";
  }
+
+ // Membership-selected Board and Medium cannot be changed on this page.
+ document.getElementById("boardLabel").style.display = "none";
+ boardSelect.style.display = "none";
+ document.getElementById("mediumLabel").style.display = "none";
+ mediumSelect.style.display = "none";
+
+ const lockedInfo = document.getElementById("lockedBoardInfo");
+ lockedInfo.style.display = "block";
+ lockedInfo.textContent =
+  "आपकी Membership के अनुसार चयन: " +
+  (membershipBoard === "mp" ? "MP Board" : "CBSE") +
+  " | " + (mediumSelect.value === "hi" ? "Hindi Medium" : "English Medium") +
+  "। इस पेज पर Board और Medium बदलने का विकल्प बंद है।";
 
  updateChapters();
 }
@@ -4440,7 +4464,8 @@ function submitTest(autoSubmit){
  window.scrollTo({top:0,behavior:"smooth"});
 }
 
-updateMediumOptions();
+// Initial chapter list. Preserve the membership-selected Board and Medium.
+updateChapters();
 </script>
 </body>
 </html>
