@@ -80,7 +80,138 @@ const chapters={
 "हिंदी":["दो बैलों की कथा","ल्हासा की ओर","उपभोक्तावाद की संस्कृति","साँवले सपनों की याद","नाना साहब की पुत्री देवी मैना को भस्म कर दिया गया","प्रेमचंद के फटे जूते","मेरे बचपन के दिन","एक फूल की चाह","गीत-अगीत","अग्निपथ","नए इलाके में","खुशबू रचते हैं हाथ"],
 "English":["The Fun They Had","The Sound of Music","The Little Girl","A Truly Beautiful Mind","The Snake and the Mirror","My Childhood","Packing","Reach for the Top","The Bond of Love","Kathmandu","If I Were You","The Road Not Taken","Wind","Rain on the Roof","The Lake Isle of Innisfree"],
 "संस्कृत":["भारतीवसन्तगीतिः","स्वर्णकाकः","गोदोहनम्","कल्पतरुः","सूक्तिमौक्तिकम्","भ्रान्तो बालः","प्रत्यभिज्ञानम्","लौहतुला","सिकतासेतुः","जटायोः शौर्यम्","पर्यावरणम्","वाङ्मनःप्राणस्वरूपम्"]
+ };
+
+// IT (Information Technology - Code 402): same practice curriculum exposed for both board selections.
+const IT_SUB="IT (Information Technology)";
+const itChaptersHi=["संचार कौशल-I","स्व-प्रबंधन कौशल-I","बुनियादी ICT कौशल-I","उद्यमिता कौशल-I","हरित कौशल-I","IT–ITeS उद्योग का परिचय","डेटा एंट्री और की-बोर्डिंग कौशल","डिजिटल डॉक्यूमेंटेशन","इलेक्ट्रॉनिक स्प्रेडशीट","डिजिटल प्रेजेंटेशन"];
+const itChaptersEn=["Communication Skills-I","Self-Management Skills-I","Basic ICT Skills-I","Entrepreneurial Skills-I","Green Skills-I","Introduction to IT–ITeS Industry","Data Entry and Keyboarding Skills","Digital Documentation","Electronic Spreadsheet","Digital Presentation"];
+chapters[IT_SUB]=itChaptersHi;
+const itBankHi={
+0:[
+["संचार प्रक्रिया में संदेश भेजने वाला कौन कहलाता है?",["प्रेषक","प्राप्तकर्ता","माध्यम","प्रतिक्रिया"],0,"प्रेषक संदेश तैयार करके प्राप्तकर्ता तक भेजता है।"],
+["प्राप्तकर्ता द्वारा संदेश समझने की प्रक्रिया क्या कहलाती है?",["एन्कोडिंग","डिकोडिंग","प्रिंटिंग","फॉर्मेटिंग"],1,"डिकोडिंग में प्राप्तकर्ता संदेश का अर्थ समझता है।"],
+["बिना बोले किया गया संचार किसका उदाहरण है?",["मौखिक","लिखित","अमौखिक","ई-मेल"],2,"हाव-भाव, चेहरे के भाव और संकेत अमौखिक संचार हैं।"],
+["प्रभावी संचार के लिए कौन-सा गुण आवश्यक है?",["ध्यान से सुनना","बीच में रोकना","चिल्लाना","अनदेखा करना"],0,"ध्यानपूर्वक सुनना संदेश को सही समझने में मदद करता है।"],
+["ई-मेल किस प्रकार के संचार का उदाहरण है?",["लिखित डिजिटल संचार","केवल अमौखिक","शारीरिक संकेत","मुद्रित पोस्टर"],0,"ई-मेल इंटरनेट के माध्यम से किया जाने वाला लिखित संचार है।"]],
+1:[
+["आत्म-प्रबंधन का मुख्य अर्थ क्या है?",["अपने व्यवहार और कार्यों को व्यवस्थित करना","दूसरों को नियंत्रित करना","काम टालना","नियम तोड़ना"],0,"आत्म-प्रबंधन में स्वयं के समय, व्यवहार और कार्यों का प्रबंधन शामिल है।"],
+["SMART लक्ष्य में S का अर्थ क्या है?",["Specific","Simple","Short","Social"],0,"SMART लक्ष्य में S का अर्थ Specific यानी स्पष्ट/विशिष्ट है।"],
+["समय प्रबंधन का अच्छा तरीका कौन-सा है?",["कार्य की प्राथमिकता तय करना","सभी काम टालना","बिना योजना काम करना","बार-बार ध्यान भटकाना"],0,"प्राथमिकता तय करने से महत्वपूर्ण कार्य समय पर पूरे होते हैं।"],
+["तनाव कम करने में कौन-सी आदत सहायक है?",["नियमित व्यायाम और विश्राम","नींद छोड़ना","काम जमा करना","हर समय चिंता करना"],0,"व्यायाम, पर्याप्त नींद और विश्राम तनाव कम करने में सहायक हैं।"],
+["आत्मविश्वास का अर्थ क्या है?",["अपनी क्षमता पर विश्वास","दूसरों को नीचा दिखाना","गलती छिपाना","काम से बचना"],0,"आत्मविश्वास अपनी क्षमताओं और निर्णयों पर भरोसा है।"]],
+2:[
+["ICT का पूरा नाम क्या है?",["Information and Communication Technology","Internet Computer Transfer","Internal Communication Tool","Information Control Technique"],0,"ICT का पूरा नाम Information and Communication Technology है।"],
+["कंप्यूटर में डेटा दर्ज करने के लिए सामान्यतः किसका उपयोग होता है?",["की-बोर्ड","मॉनिटर","स्पीकर","प्रोजेक्टर"],0,"की-बोर्ड एक इनपुट डिवाइस है जिससे अक्षर और संख्याएँ दर्ज करते हैं।"],
+["कंप्यूटर में अस्थायी मुख्य मेमोरी कौन-सी है?",["RAM","ROM","DVD","हार्ड डिस्क"],0,"RAM अस्थायी/volatile मेमोरी है; बिजली बंद होने पर डेटा मिट जाता है।"],
+["वेबसाइट खोलने के लिए किस सॉफ्टवेयर का उपयोग होता है?",["वेब ब्राउज़र","कैलकुलेटर","पेंट ब्रश","फाइल कंप्रेसर"],0,"वेब ब्राउज़र वेबसाइटों और वेब पेजों को खोलता है।"],
+["मजबूत पासवर्ड में क्या होना चाहिए?",["अक्षर, अंक और विशेष चिन्ह का मिश्रण","केवल अपना नाम","123456","जन्मतिथि मात्र"],0,"मिश्रित और अनोखा पासवर्ड अनुमान लगाना कठिन बनाता है।"]],
+3:[
+["उद्यमी कौन होता है?",["जो व्यवसाय शुरू कर जोखिम उठाता है","केवल ग्राहक","केवल कर्मचारी","केवल दुकानदार का सहायक"],0,"उद्यमी अवसर पहचानकर व्यवसाय शुरू करता है और जोखिम उठाता है।"],
+["उद्यमिता का एक महत्वपूर्ण गुण क्या है?",["नवाचार","आलस्य","अनिर्णय","जोखिम से हमेशा भागना"],0,"नवाचार नए विचारों और बेहतर समाधानों को विकसित करने में मदद करता है।"],
+["व्यवसाय योजना किसलिए बनाई जाती है?",["लक्ष्य और कार्यप्रणाली तय करने के लिए","छुट्टी तय करने के लिए","खेल चुनने के लिए","पासवर्ड बनाने के लिए"],0,"व्यवसाय योजना लक्ष्य, संसाधन, बाजार और कार्यों की रूपरेखा देती है।"],
+["ग्राहक की आवश्यकता समझना क्यों जरूरी है?",["उपयुक्त उत्पाद/सेवा देने के लिए","कीमत छिपाने के लिए","गुणवत्ता घटाने के लिए","ग्राहक से बचने के लिए"],0,"ग्राहक की जरूरत समझने से उपयोगी उत्पाद और सेवाएँ बनाई जा सकती हैं।"],
+["जोखिम का अर्थ क्या है?",["अनिश्चित परिणाम की संभावना","निश्चित लाभ","केवल पुरस्कार","बिना प्रयास सफलता"],0,"जोखिम में किसी निर्णय के अनिश्चित परिणाम की संभावना होती है।"]],
+4:[
+["हरित कौशल का मुख्य उद्देश्य क्या है?",["पर्यावरण की रक्षा और संसाधनों का टिकाऊ उपयोग","प्रदूषण बढ़ाना","ऊर्जा बर्बाद करना","वनों की कटाई"],0,"हरित कौशल पर्यावरण-अनुकूल व्यवहार और सतत विकास को बढ़ावा देता है।"],
+["3R में कौन-से शब्द शामिल हैं?",["Reduce, Reuse, Recycle","Read, Run, Rest","Repair, Remove, Return","Reuse, Reject, Repeat"],0,"3R का अर्थ कम उपयोग, पुनः उपयोग और पुनर्चक्रण है।"],
+["नवीकरणीय ऊर्जा का उदाहरण कौन-सा है?",["सौर ऊर्जा","कोयला","पेट्रोल","डीजल"],0,"सौर ऊर्जा सूर्य से प्राप्त होती है और नवीकरणीय है।"],
+["पानी बचाने का अच्छा उपाय कौन-सा है?",["रिसाव वाले नल ठीक करना","नल खुला छोड़ना","वाहन रोज बहते पानी से धोना","पानी व्यर्थ बहाना"],0,"रिसाव रोकने से स्वच्छ पानी की बर्बादी कम होती है।"],
+["ई-कचरे का सुरक्षित निपटान कैसे करना चाहिए?",["अधिकृत संग्रह/रीसाइक्लिंग केंद्र पर देना","खुले में जलाना","नदी में फेंकना","सामान्य सड़क पर छोड़ना"],0,"ई-कचरे को अधिकृत संग्रह और पुनर्चक्रण केंद्र तक पहुँचाना चाहिए।"]],
+5:[
+["ITeS का पूरा नाम क्या है?",["Information Technology enabled Services","Internet Transfer enabled System","Information Training electronic Service","Internal Technology engine Software"],0,"ITeS का अर्थ Information Technology enabled Services है।"],
+["BPO में मुख्य रूप से क्या किया जाता है?",["व्यावसायिक प्रक्रियाएँ बाहरी सेवा प्रदाता को देना","कंप्यूटर बंद करना","केवल खेल बनाना","हार्डवेयर नष्ट करना"],0,"BPO में कोई संस्था कुछ व्यावसायिक प्रक्रियाएँ बाहरी सेवा प्रदाता से करवाती है।"],
+["ऑनलाइन बैंकिंग किस क्षेत्र में IT का उपयोग है?",["बैंकिंग","खेती की जुताई","हस्तकला मात्र","खेल मैदान"],0,"ऑनलाइन बैंकिंग में डिजिटल तकनीक से बैंकिंग सेवाएँ मिलती हैं।"],
+["अस्पताल में मरीजों का डिजिटल रिकॉर्ड किसका उदाहरण है?",["स्वास्थ्य सेवा में IT","कागजी डाक","यातायात संकेत","मौसम उपकरण"],0,"डिजिटल रिकॉर्ड से मरीजों की जानकारी व्यवस्थित और उपलब्ध रहती है।"],
+["ई-गवर्नेंस का उद्देश्य क्या है?",["तकनीक से सरकारी सेवाएँ उपलब्ध कराना","सरकारी सेवाएँ रोकना","केवल मनोरंजन","कागज बढ़ाना"],0,"ई-गवर्नेंस डिजिटल माध्यम से सरकारी सेवाओं और सूचना तक पहुँच देता है।"]],
+6:[
+["की-बोर्ड की Home Row में कौन-सी कुंजियाँ होती हैं?",["ASDF और JKL;","QWERTY","ZXCVB","12345"],0,"मानक QWERTY की-बोर्ड में ASDF और JKL; होम रो की कुंजियाँ हैं।"],
+["Numeric keypad का उपयोग मुख्यतः किसलिए होता है?",["तेजी से संख्याएँ दर्ज करने के लिए","चित्र बनाने के लिए","ध्वनि सुनने के लिए","स्क्रीन साफ करने के लिए"],0,"न्यूमेरिक कीपैड संख्यात्मक डेटा तेजी से दर्ज करने में मदद करता है।"],
+["Touch typing में आँखें कहाँ रखी जाती हैं?",["स्क्रीन/कॉपी पर, की-बोर्ड पर लगातार नहीं","केवल की-बोर्ड पर","माउस पर","CPU के अंदर"],0,"टच टाइपिंग में उँगलियों की स्थिति याद रखकर बिना लगातार की-बोर्ड देखे टाइप करते हैं।"],
+["WPM किसका माप है?",["Words Per Minute","Work Per Month","Width Per Meter","Web Page Mode"],0,"WPM प्रति मिनट टाइप किए गए शब्दों की गति बताता है।"],
+["माउस से किसी वस्तु पर तेजी से दो बार क्लिक करना क्या कहलाता है?",["डबल क्लिक","राइट क्लिक","ड्रैग","स्क्रोल"],0,"डबल क्लिक में बाएँ माउस बटन को तेजी से दो बार दबाया जाता है।"]],
+7:[
+["Word processor का उपयोग किसलिए किया जाता है?",["दस्तावेज बनाने और संपादित करने के लिए","वीडियो रिकॉर्ड करने के लिए","कंप्यूटर ठंडा करने के लिए","नेटवर्क तार जोड़ने के लिए"],0,"वर्ड प्रोसेसर से दस्तावेज लिखे, संपादित और फॉर्मेट किए जाते हैं।"],
+["Undo का उपयोग क्या करता है?",["पिछली क्रिया वापस करता है","फाइल मिटाता है","दस्तावेज प्रिंट करता है","कंप्यूटर बंद करता है"],0,"Undo अंतिम की गई क्रिया को वापस लेता है।"],
+["Find and Replace का उपयोग किसलिए है?",["शब्द खोजकर दूसरे शब्द से बदलने के लिए","फाइल का नाम छिपाने के लिए","पेज प्रिंट करने के लिए","चित्र स्कैन करने के लिए"],0,"Find and Replace दस्तावेज में पाठ खोजने और बदलने का साधन है।"],
+["Header सामान्यतः कहाँ दिखाई देता है?",["पृष्ठ के ऊपरी भाग में","पृष्ठ के बीच में","केवल अंतिम पंक्ति में","फाइल के बाहर"],0,"Header पृष्ठ के शीर्ष क्षेत्र में दिखाई देता है।"],
+["Mail Merge का मुख्य उपयोग क्या है?",["कई लोगों के लिए व्यक्तिगत पत्र/लेबल बनाना","वीडियो संपादन","गणना करना","वेबसाइट होस्ट करना"],0,"Mail Merge एक मुख्य दस्तावेज और डेटा स्रोत से अनेक व्यक्तिगत दस्तावेज बनाता है।"]],
+8:[
+["Spreadsheet में पंक्तियाँ किससे पहचानी जाती हैं?",["संख्याओं से","केवल रंगों से","चिह्नों से","चित्रों से"],0,"स्प्रेडशीट में पंक्तियाँ सामान्यतः 1, 2, 3 जैसी संख्याओं से पहचानी जाती हैं।"],
+["कॉलम और रो के मिलने से क्या बनता है?",["सेल","स्लाइड","पैराग्राफ","फोल्डर"],0,"पंक्ति और स्तंभ के प्रतिच्छेद को सेल कहते हैं।"],
+["A1 किसका उदाहरण है?",["सेल एड्रेस","फाइल एक्सटेंशन","चार्ट प्रकार","फंक्शन नाम"],0,"A1 कॉलम A और पंक्ति 1 के सेल का पता है।"],
+["SUM फंक्शन का उपयोग किसलिए होता है?",["संख्याओं का योग निकालने के लिए","औसत निकालने के लिए","सबसे छोटा मान खोजने के लिए","पाठ अनुवाद करने के लिए"],0,"SUM चुने हुए सेल के संख्यात्मक मानों को जोड़ता है।"],
+["Absolute cell reference में कौन-सा चिह्न उपयोग होता है?",["$","#","@","&"],0,"Absolute reference में कॉलम और रो को स्थिर रखने के लिए $ चिह्न लगता है।"]],
+9:[
+["Presentation में प्रत्येक पृष्ठ को क्या कहते हैं?",["Slide","Cell","Record","Row"],0,"प्रेजेंटेशन के प्रत्येक पृष्ठ को स्लाइड कहा जाता है।"],
+["Slide Show चलाने का उद्देश्य क्या है?",["प्रेजेंटेशन को दर्शकों के सामने दिखाना","फाइल हटाना","तालिका जोड़ना","कंप्यूटर बंद करना"],0,"Slide Show प्रेजेंटेशन को पूर्ण स्क्रीन में प्रस्तुत करता है।"],
+["एक अच्छी स्लाइड में क्या होना चाहिए?",["स्पष्ट और संक्षिप्त सामग्री","बहुत अधिक असंबंधित पाठ","अस्पष्ट रंग","छोटे अपठनीय अक्षर"],0,"स्पष्ट, संक्षिप्त और पठनीय स्लाइड प्रभावी प्रस्तुति बनाती है।"],
+["Slide transition किस पर लागू होता है?",["एक स्लाइड से दूसरी स्लाइड पर जाने के प्रभाव पर","केवल स्पेलिंग पर","सेल गणना पर","फाइल नाम पर"],0,"Transition स्लाइड बदलते समय दिखाई देने वाला प्रभाव है।"],
+["Slide Master का उपयोग किसलिए किया जाता है?",["स्लाइडों में समान डिजाइन/लेआउट लागू करने के लिए","केवल ध्वनि रिकॉर्ड करने के लिए","फाइल हटाने के लिए","ई-मेल भेजने के लिए"],0,"Slide Master पूरी प्रस्तुति में एकसमान डिजाइन और स्वरूप बनाए रखने में मदद करता है।"]]
 };
+const itBankEn={
+0:[
+["Who is the sender in a communication process?",["The person who sends the message","The receiver","The channel","The feedback"],0,"The sender creates and sends the message to the receiver."],
+["What is the process of interpreting a received message called?",["Encoding","Decoding","Printing","Formatting"],1,"Decoding is the receiver's process of understanding a message."],
+["Gestures and facial expressions are examples of which communication?",["Verbal","Written","Non-verbal","E-mail"],2,"Gestures and facial expressions are forms of non-verbal communication."],
+["Which skill supports effective communication?",["Active listening","Interrupting","Shouting","Ignoring"],0,"Active listening helps a person understand a message correctly."],
+["E-mail is an example of which type of communication?",["Written digital communication","Only non-verbal","Body language","Printed poster"],0,"E-mail is written communication delivered through digital networks."]],
+1:[
+["What is self-management?",["Managing one's own behaviour and tasks","Controlling other people","Delaying work","Breaking rules"],0,"Self-management includes managing one's time, behaviour and responsibilities."],
+["What does S stand for in a SMART goal?",["Specific","Simple","Short","Social"],0,"S in SMART stands for Specific."],
+["Which is a good time-management practice?",["Setting task priorities","Postponing every task","Working without a plan","Getting distracted often"],0,"Prioritising helps complete important tasks on time."],
+["Which habit can help reduce stress?",["Exercise and relaxation","Skipping sleep","Accumulating work","Worrying constantly"],0,"Exercise, sufficient sleep and relaxation can help reduce stress."],
+["What does self-confidence mean?",["Belief in one's abilities","Putting others down","Hiding every mistake","Avoiding work"],0,"Self-confidence means trusting one's abilities and decisions."]],
+2:[
+["What is the full form of ICT?",["Information and Communication Technology","Internet Computer Transfer","Internal Communication Tool","Information Control Technique"],0,"ICT stands for Information and Communication Technology."],
+["Which device is commonly used to enter data into a computer?",["Keyboard","Monitor","Speaker","Projector"],0,"A keyboard is an input device used to enter text and numbers."],
+["Which is the computer's temporary main memory?",["RAM","ROM","DVD","Hard disk"],0,"RAM is volatile memory; its contents are lost when power is turned off."],
+["Which software is used to open websites?",["Web browser","Calculator","Paint brush","File compressor"],0,"A web browser opens websites and web pages."],
+["What should a strong password contain?",["A mix of letters, numbers and symbols","Only your name","123456","Only your birth date"],0,"A unique mixed-character password is harder to guess."]],
+3:[
+["Who is an entrepreneur?",["A person who starts a business and takes risks","Only a customer","Only an employee","A shop assistant only"],0,"An entrepreneur identifies opportunities, starts a business and takes risks."],
+["Which is an important entrepreneurial quality?",["Innovation","Laziness","Indecision","Avoiding every risk"],0,"Innovation helps develop new ideas and better solutions."],
+["Why is a business plan prepared?",["To define goals and methods","To plan holidays","To choose games","To create passwords"],0,"A business plan outlines goals, resources, markets and activities."],
+["Why should a business understand customer needs?",["To provide suitable products or services","To hide prices","To reduce quality","To avoid customers"],0,"Understanding customer needs helps create useful products and services."],
+["What does risk mean?",["Possibility of an uncertain outcome","Guaranteed profit","Only a reward","Success without effort"],0,"Risk is the possibility of an uncertain result from a decision."]],
+4:[
+["What is the main aim of green skills?",["Protecting the environment and using resources sustainably","Increasing pollution","Wasting energy","Cutting forests"],0,"Green skills promote eco-friendly behaviour and sustainable development."],
+["Which words make up the 3Rs?",["Reduce, Reuse, Recycle","Read, Run, Rest","Repair, Remove, Return","Reuse, Reject, Repeat"],0,"The 3Rs mean reducing use, reusing items and recycling materials."],
+["Which is a renewable source of energy?",["Solar energy","Coal","Petrol","Diesel"],0,"Solar energy comes from the sun and is renewable."],
+["Which action helps conserve water?",["Repairing leaking taps","Leaving taps running","Washing vehicles with running water daily","Wasting water"],0,"Repairing leaks reduces the waste of clean water."],
+["How should e-waste be disposed of safely?",["At an authorised collection or recycling centre","By burning it outdoors","By throwing it into a river","By leaving it on the road"],0,"E-waste should be sent to authorised collection and recycling centres."]],
+5:[
+["What is the full form of ITeS?",["Information Technology enabled Services","Internet Transfer enabled System","Information Training electronic Service","Internal Technology engine Software"],0,"ITeS stands for Information Technology enabled Services."],
+["What does BPO mainly involve?",["Outsourcing business processes to a service provider","Switching off computers","Only making games","Destroying hardware"],0,"BPO means a business organisation outsources selected processes to a service provider."],
+["Online banking is an application of IT in which sector?",["Banking","Ploughing fields","Handicrafts only","Sports ground"],0,"Online banking uses digital technology to provide banking services."],
+["Digital patient records are an example of IT in which field?",["Healthcare","Postal mail","Traffic signals","Weather instruments"],0,"Digital records help organise and access patient information."],
+["What is the purpose of e-governance?",["Delivering government services through technology","Stopping public services","Entertainment only","Increasing paperwork"],0,"E-governance uses digital systems to provide public services and information."]],
+6:[
+["Which keys form the Home Row on a standard QWERTY keyboard?",["ASDF and JKL;","QWERTY","ZXCVB","12345"],0,"On a standard QWERTY keyboard, ASDF and JKL; are the home-row keys."],
+["What is the numeric keypad mainly used for?",["Entering numbers quickly","Drawing pictures","Listening to audio","Cleaning the screen"],0,"The numeric keypad helps enter numerical data quickly."],
+["Where should a touch typist generally keep their eyes?",["On the screen or copy, not constantly on the keyboard","Only on the keyboard","On the mouse","Inside the CPU"],0,"Touch typing uses memorised finger positions without constantly looking at keys."],
+["What does WPM measure?",["Words Per Minute","Work Per Month","Width Per Meter","Web Page Mode"],0,"WPM measures typing speed in words per minute."],
+["What is clicking the left mouse button twice quickly called?",["Double-click","Right-click","Drag","Scroll"],0,"A double-click is two quick presses of the left mouse button." ]],
+7:[
+["What is a word processor used for?",["Creating and editing documents","Recording videos","Cooling a computer","Connecting network cables"],0,"A word processor is used to write, edit and format documents."],
+["What does Undo do?",["Reverses the previous action","Deletes a file","Prints a document","Shuts down the computer"],0,"Undo reverses the most recent action."],
+["What is Find and Replace used for?",["Searching for text and replacing it","Hiding a file name","Printing a page","Scanning a picture"],0,"Find and Replace locates text and substitutes it with other text."],
+["Where does a header usually appear?",["At the top of a page","In the middle of a page","Only in the last line","Outside the file"],0,"A header appears in the top margin area of a page."],
+["What is the main use of Mail Merge?",["Creating personalised letters or labels for many recipients","Editing videos","Performing calculations","Hosting a website"],0,"Mail Merge combines a main document with a data source to create personalised copies."]],
+8:[
+["How are rows identified in a spreadsheet?",["By numbers","Only by colours","By symbols","By pictures"],0,"Spreadsheet rows are generally identified by numbers such as 1, 2 and 3."],
+["What is formed where a row and a column intersect?",["A cell","A slide","A paragraph","A folder"],0,"The intersection of a row and a column is called a cell."],
+["What is A1 an example of?",["Cell address","File extension","Chart type","Function name"],0,"A1 is the address of the cell in column A and row 1."],
+["What is the SUM function used for?",["Adding numbers","Calculating an average","Finding the smallest value","Translating text"],0,"SUM adds the numeric values in the selected cells."],
+["Which symbol is used in an absolute cell reference?",["$","#","@","&"],0,"The dollar sign fixes a row or column in an absolute reference."]],
+9:[
+["What is each page of a presentation called?",["Slide","Cell","Record","Row"],0,"Each page in a presentation is called a slide."],
+["What is the purpose of Slide Show mode?",["Displaying the presentation to an audience","Deleting a file","Adding a table","Shutting down a computer"],0,"Slide Show displays the presentation in full-screen mode."],
+["What should an effective slide contain?",["Clear and concise content","Too much unrelated text","Unclear colours","Tiny unreadable fonts"],0,"Clear, concise and readable slides make an effective presentation."],
+["What does a slide transition control?",["The effect when moving from one slide to another","Spelling only","Cell calculations","The file name"],0,"A transition is the visual effect shown when changing slides."],
+["What is the purpose of Slide Master?",["Applying a consistent design and layout across slides","Recording audio only","Deleting files","Sending e-mail"],0,"Slide Master helps maintain a consistent design throughout a presentation."]]
+};
+
 // प्रश्न-डेटा: अभी जोड़े गए नमूना MCQ। शेष अध्यायों के प्रश्न क्रमशः सत्यापित करके जोड़े जाएँगे।
 const bank={
 "गणित|0":[
@@ -229,7 +360,7 @@ function renderSubjects(){
   const count=chapters[name].reduce((n,_,i)=>n+questionsFor(name,i).length,0);
   const div=document.createElement("div");div.className="subject";
   const h=document.createElement("h3");h.textContent=name;div.append(h);
-  const p=document.createElement("p");p.className="muted";p.textContent=chapters[name].length+" अध्याय • "+count+" MCQ अभी उपलब्ध";div.append(p);
+  const p=document.createElement("p");p.className="muted";p.textContent=chapterNamesFor(name).length+" अध्याय • "+count+" MCQ अभी उपलब्ध";div.append(p);
   const b=document.createElement("button");b.className="green";b.textContent="अध्याय खोलें";b.onclick=()=>openSubject(name);div.append(b);
   $("subjects").append(div);
  });
@@ -239,7 +370,7 @@ function openSubject(name){
  selectedSubject=name;$("subjectTitle").textContent=name+" – अध्यायवार टेस्ट";
  $("chaptersCard").classList.remove("hidden");$("testCard").classList.add("hidden");
  $("chapterList").innerHTML="";
- chapters[name].forEach((chapter,i)=>{
+ chapterNamesFor(name).forEach((chapter,i)=>{
   const qs=questionsFor(name,i),row=document.createElement("div");row.className="chapter";
   const span=document.createElement("span");span.textContent=(i+1)+". "+chapter+"  ("+qs.length+" MCQ)";row.append(span);
   const btn=document.createElement("button");btn.textContent=qs.length?"टेस्ट शुरू करें":"प्रश्न जल्द जोड़े जाएँगे";btn.disabled=!qs.length;btn.onclick=()=>startTest(name,i,chapter);row.append(btn);
@@ -274,7 +405,7 @@ function startTest(subject,index,chapter){
 $("backSubjects").onclick=()=>{$("chaptersCard").classList.add("hidden");$("testCard").classList.add("hidden");};
 $("backChapters").onclick=()=>{$("testCard").classList.add("hidden");$("chaptersCard").scrollIntoView({behavior:"smooth"});};
 $("fullTest").onclick=()=>{
- const all=[];chapters[selectedSubject].forEach((_,i)=>questionsFor(selectedSubject,i).forEach(q=>all.push(q)));
+ const all=[];chapterNamesFor(selectedSubject).forEach((_,i)=>questionsFor(selectedSubject,i).forEach(q=>all.push(q)));
  if(!all.length){alert("इस विषय के लिए अभी प्रश्न उपलब्ध नहीं हैं।");return;}
  currentQuestions=all;$("testCard").classList.remove("hidden");$("testTitle").textContent=selectedSubject+" – उपलब्ध MCQ अभ्यास";
  $("testInfo").textContent="इस विषय के सभी उपलब्ध "+all.length+" प्रश्न";
